@@ -1,59 +1,173 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AgendaPro
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicação web para organizar contatos pessoais e profissionais em uma agenda simples e visual. Cada contato pode ter telefone, e-mail, categoria, observações e foto.
 
-## About Laravel
+> **Escopo:** o AgendaPro gerencia contatos; não é um calendário de compromissos ou agendamentos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Recursos
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Cadastro e acesso de usuários.
+- Agenda de contatos com criação, consulta, edição e exclusão.
+- Busca de contatos por nome ou e-mail.
+- Categorias de contato: **Pessoal**, **Trabalho** e **Outros**.
+- Foto e observações opcionais para cada contato.
+- Painel com resumo dos contatos por categoria.
+- Área administrativa para acompanhar usuários e ativar ou desativar contas.
+- Edição de perfil, alteração de senha e recuperação de senha.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tecnologias
 
-## Learning Laravel
+- PHP 8.3 ou superior
+- Laravel 13
+- SQLite como banco de dados padrão
+- Composer
+- Node.js e npm
+- Blade, Vite e Tailwind CSS
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Requisitos
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Antes de começar, instale:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- [PHP](https://www.php.net/) 8.3 ou superior, com as extensões exigidas pelo Laravel e pelo driver SQLite (`pdo_sqlite` e `sqlite3`).
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) e npm
+- Git
 
-## Agentic Development
+## Instalação passo a passo
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Clone o repositório
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/luizemanuel064-lgtm/Agenda_pro.git
+cd Agenda_pro
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Prepare o ambiente e o banco SQLite
 
-## Contributing
+Copie o arquivo de configuração de exemplo:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+Crie o arquivo do banco de dados SQLite, caso ele ainda não exista:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+touch database/database.sqlite
+```
 
-## Security Vulnerabilities
+No Windows PowerShell, os comandos equivalentes são:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+Copy-Item .env.example .env
+New-Item -ItemType File -Path database/database.sqlite -Force
+```
 
-## License
+Confira no `.env` se o banco está configurado para SQLite:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# Agenda_pro
+```dotenv
+DB_CONNECTION=sqlite
+```
+
+### 3. Instale as dependências e configure a aplicação
+
+O script `setup` deste projeto instala as dependências PHP e JavaScript, gera a chave da aplicação, executa as migrations e compila os arquivos de frontend:
+
+```bash
+composer run setup
+```
+
+### 4. Crie o link para as fotos
+
+As fotos dos contatos são armazenadas no disco público do Laravel. Crie o link simbólico para que possam ser exibidas:
+
+```bash
+php artisan storage:link
+```
+
+### 5. Crie o usuário administrador de demonstração
+
+```bash
+php artisan db:seed
+```
+
+O seeder cria ou atualiza esta conta:
+
+| E-mail | Senha |
+|---|---|
+| `admin@admin.com` | `admin123` |
+
+**Importante:** essas credenciais são somente para desenvolvimento local. Troque a senha antes de disponibilizar a aplicação e não execute esse seeder em produção sem antes alterar as credenciais em `database/seeders/AdminSeeder.php` — executar o seeder novamente redefine a senha para o valor configurado nele.
+
+### 6. Inicie a aplicação
+
+```bash
+composer run dev
+```
+
+O comando inicia os processos de desenvolvimento configurados pelo projeto. Acesse o endereço local exibido no terminal.
+
+## Primeiro acesso
+
+1. Entre com a conta de demonstração de administrador informada acima.
+2. No painel, acesse **Gestão de Usuários** para ativar ou desativar contas.
+3. Crie uma conta pela tela de cadastro para testar o fluxo de usuário.
+4. Contas recém-cadastradas ficam inativas até serem ativadas por um administrador.
+5. Depois da ativação, entre com a conta do usuário e use o painel para adicionar contatos à agenda.
+
+Para cada contato, o nome, o telefone e a categoria são obrigatórios. E-mail, observações e foto são opcionais; fotos podem ter até 2 MB. A busca considera nome e e-mail.
+
+## Comandos úteis
+
+Executar os testes automatizados:
+
+```bash
+php artisan test
+```
+
+Compilar os arquivos de frontend:
+
+```bash
+npm run build
+```
+
+Executar as migrations pendentes:
+
+```bash
+php artisan migrate
+```
+
+Limpar o cache de configuração:
+
+```bash
+php artisan config:clear
+```
+
+## Estrutura do projeto
+
+```text
+app/
+  Http/Controllers/   Controladores da aplicação
+  Http/Middleware/    Middleware de acesso e status da conta
+  Models/             Modelos User e Contact
+database/
+  migrations/         Estrutura do banco de dados
+  seeders/            Dados iniciais, incluindo o administrador local
+resources/
+  views/              Telas Blade
+  css/                Estilos
+  js/                 JavaScript do frontend
+routes/
+  web.php             Rotas web
+  auth.php            Rotas de autenticação
+tests/                Testes automatizados
+```
+
+## Configuração adicional
+
+As opções de ambiente ficam no arquivo `.env`, que não deve ser enviado ao Git. O projeto usa SQLite por padrão. Para configurar outro banco de dados ou um serviço de e-mail, ajuste as variáveis correspondentes no `.env` e consulte a documentação do Laravel.
+
+## Contribuições
+
+Contribuições são bem-vindas. Abra uma *issue* para relatar problemas ou sugerir melhorias; para contribuir com código, envie um *pull request* descrevendo as alterações.
+# agenda_pro
