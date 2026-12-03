@@ -34,12 +34,6 @@ Antes de começar, instale:
 - Git
 
 ## Instalação passo a passo
-
-### 1. Clone o repositório
-
-```bash
-git clone https://github.com/luizemanuel064-lgtm/Agenda_pro.git
-cd Agenda_pro
 ```
 
 ### 2. Prepare o ambiente e o banco SQLite
