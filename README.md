@@ -34,6 +34,11 @@ Antes de começar, instale:
 - Git
 
 ## Instalação passo a passo
+
+### 1. Acesse a pasta do projeto
+
+```bash
+cd agenda_pro
 ```
 
 ### 2. Prepare o ambiente e o banco SQLite
@@ -44,13 +49,13 @@ Copie o arquivo de configuração de exemplo:
 cp .env.example .env
 ```
 
-Crie o arquivo do banco de dados SQLite, caso ele ainda não exista:
+Crie o arquivo do banco de dados SQLite:
 
 ```bash
 touch database/database.sqlite
 ```
 
-No Windows PowerShell, os comandos equivalentes são:
+No Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
@@ -65,15 +70,13 @@ DB_CONNECTION=sqlite
 
 ### 3. Instale as dependências e configure a aplicação
 
-O script `setup` deste projeto instala as dependências PHP e JavaScript, gera a chave da aplicação, executa as migrations e compila os arquivos de frontend:
-
 ```bash
 composer run setup
 ```
 
-### 4. Crie o link para as fotos
+O comando instala as dependências PHP e JavaScript, gera a chave da aplicação, executa as migrations e compila os arquivos de frontend.
 
-As fotos dos contatos são armazenadas no disco público do Laravel. Crie o link simbólico para que possam ser exibidas:
+### 4. Crie o link para as fotos
 
 ```bash
 php artisan storage:link
@@ -91,7 +94,7 @@ O seeder cria ou atualiza esta conta:
 |---|---|
 | `admin@admin.com` | `admin123` |
 
-**Importante:** essas credenciais são somente para desenvolvimento local. Troque a senha antes de disponibilizar a aplicação e não execute esse seeder em produção sem antes alterar as credenciais em `database/seeders/AdminSeeder.php` — executar o seeder novamente redefine a senha para o valor configurado nele.
+**Importante:** essas credenciais são somente para desenvolvimento local. Troque a senha antes de disponibilizar a aplicação. Executar o seeder novamente redefine a senha para o valor configurado em `database/seeders/AdminSeeder.php`.
 
 ### 6. Inicie a aplicação
 
@@ -99,17 +102,17 @@ O seeder cria ou atualiza esta conta:
 composer run dev
 ```
 
-O comando inicia os processos de desenvolvimento configurados pelo projeto. Acesse o endereço local exibido no terminal.
+Acesse o endereço local exibido no terminal.
 
 ## Primeiro acesso
 
-1. Entre com a conta de demonstração de administrador informada acima.
+1. Entre com a conta de demonstração de administrador.
 2. No painel, acesse **Gestão de Usuários** para ativar ou desativar contas.
 3. Crie uma conta pela tela de cadastro para testar o fluxo de usuário.
 4. Contas recém-cadastradas ficam inativas até serem ativadas por um administrador.
-5. Depois da ativação, entre com a conta do usuário e use o painel para adicionar contatos à agenda.
+5. Depois da ativação, entre com a conta do usuário e adicione contatos à agenda.
 
-Para cada contato, o nome, o telefone e a categoria são obrigatórios. E-mail, observações e foto são opcionais; fotos podem ter até 2 MB. A busca considera nome e e-mail.
+Para cada contato, o nome, o telefone e a categoria são obrigatórios. E-mail, observações e foto são opcionais. Fotos podem ter até 2 MB.
 
 ## Comandos úteis
 
@@ -141,20 +144,21 @@ php artisan config:clear
 
 ```text
 app/
-  Http/Controllers/   Controladores da aplicação
-  Http/Middleware/    Middleware de acesso e status da conta
-  Models/             Modelos User e Contact
+  Http/
+    Controllers/
+    Middleware/
+  Models/
 database/
-  migrations/         Estrutura do banco de dados
-  seeders/            Dados iniciais, incluindo o administrador local
+  migrations/
+  seeders/
 resources/
-  views/              Telas Blade
-  css/                Estilos
-  js/                 JavaScript do frontend
+  views/
+  css/
+  js/
 routes/
-  web.php             Rotas web
-  auth.php            Rotas de autenticação
-tests/                Testes automatizados
+  web.php
+  auth.php
+tests/
 ```
 
 ## Configuração adicional
@@ -163,5 +167,4 @@ As opções de ambiente ficam no arquivo `.env`, que não deve ser enviado ao Gi
 
 ## Contribuições
 
-Contribuições são bem-vindas. Abra uma *issue* para relatar problemas ou sugerir melhorias; para contribuir com código, envie um *pull request* descrevendo as alterações.
-# agenda_pro
+Contribuições são bem-vindas. Abra uma *issue* para relatar problemas ou sugerir melhorias. Para contribuir com código, envie um *pull request* descrevendo as alterações.
